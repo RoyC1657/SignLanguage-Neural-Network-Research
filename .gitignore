@@ -1,0 +1,36 @@
+# Data & model artifacts — never commit
+data/
+checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Env
+.env
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Generated plots (optional — remove lines below to track them)
+loss_curve.png
+accuracy_curve.png
+confusion_matrix.png
