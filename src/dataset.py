@@ -9,8 +9,6 @@ from torchvision import transforms
 import config
 
 
-# ── Transforms ─────────────────────────────────────────────────────────────────
-
 def get_train_transform():
     return transforms.Compose([
         transforms.Resize((config.IMG_SIZE, config.IMG_SIZE)),
@@ -33,15 +31,10 @@ def get_eval_transform():
     ])
 
 
-# ── Dataset class ──────────────────────────────────────────────────────────────
-
 class SignDataset(Dataset):
     """
-    Loads images from a folder structure:
-        root/
-          A/  img1.jpg  img2.jpg ...
-          B/  ...
-    Only folders whose names are in config.CLASSES are included.
+    Loads images from a folder structure where each subfolder is a class label.
+    Only folders whose names appear in config.CLASSES are included.
     """
 
     def __init__(self, root: str, transform=None):
@@ -69,7 +62,7 @@ class SignDataset(Dataset):
         return image, label
 
 
-# ── Data preparation (run once) ────────────────────────────────────────────────
+#Data preparation (run once)
 
 def prepare_data(raw_dir: str = config.RAW_DIR,
                  processed_dir: str = config.PROCESSED_DIR,
@@ -87,12 +80,6 @@ def prepare_data(raw_dir: str = config.RAW_DIR,
                   raw_root / "asl_alphabet_train",
                   raw_root]
     source_root = next((p for p in candidates if p.is_dir()), raw_root)
-
-    splits = {
-        "train": config.TRAIN_RATIO,
-        "val":   config.VAL_RATIO,
-        "test":  config.TEST_RATIO,
-    }
 
     for cls in config.CLASSES:
         src_cls_dir = source_root / cls

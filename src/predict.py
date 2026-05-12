@@ -12,7 +12,6 @@ import config
 from src.model import SignCNN
 
 
-# ── Preprocessing (matches eval transform, no augmentation) ───────────────────
 _transform = transforms.Compose([
     transforms.Resize((config.IMG_SIZE, config.IMG_SIZE)),
     transforms.ToTensor(),

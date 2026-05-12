@@ -4,29 +4,29 @@ import config
 
 class SignCNN(nn.Module):
     """
-    Three-block CNN for 64×64 RGB ASL hand-sign images.
-    Block pattern: Conv2d → BatchNorm → ReLU → MaxPool → Dropout
+    Three-block CNN for 64x64 RGB ASL hand-sign images.
+    Each block: Conv2d, BatchNorm, ReLU, MaxPool, Dropout.
     """
 
     def __init__(self, num_classes: int = config.NUM_CLASSES):
         super().__init__()
 
         self.features = nn.Sequential(
-            # Block 1: 64×64 → 32×32
+            # Block 1: 64x64 -> 32x32
             nn.Conv2d(config.IMG_CHANNELS, 32, kernel_size=3, padding=1),
             nn.BatchNorm2d(32),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2),
             nn.Dropout2d(0.25),
 
-            # Block 2: 32×32 → 16×16
+            # Block 2: 32x32 -> 16x16
             nn.Conv2d(32, 64, kernel_size=3, padding=1),
             nn.BatchNorm2d(64),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=2, stride=2),
             nn.Dropout2d(0.25),
 
-            # Block 3: 16×16 → 8×8
+            # Block 3: 16x16 -> 8x8
             nn.Conv2d(64, 128, kernel_size=3, padding=1),
             nn.BatchNorm2d(128),
             nn.ReLU(inplace=True),
@@ -34,9 +34,9 @@ class SignCNN(nn.Module):
             nn.Dropout2d(0.25),
         )
 
-        # After 3 max-pools: 64 / 2^3 = 8
+        # 3 max-pools halve the spatial dims: 64 / 8 = 8
         feature_map_size = config.IMG_SIZE // 8
-        flat_dim = 128 * feature_map_size * feature_map_size  # 128 * 8 * 8 = 8192
+        flat_dim = 128 * feature_map_size * feature_map_size
 
         self.classifier = nn.Sequential(
             nn.Flatten(),
@@ -49,4 +49,4 @@ class SignCNN(nn.Module):
     def forward(self, x):
         x = self.features(x)
         x = self.classifier(x)
-        return x  # raw logits — CrossEntropyLoss applies softmax internally
+        return x  # raw logits, CrossEntropyLoss handles softmax

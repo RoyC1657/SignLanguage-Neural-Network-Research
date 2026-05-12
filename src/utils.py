@@ -1,7 +1,7 @@
 import os
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")   # headless backend — safe on servers / CI
+matplotlib.use("Agg")   # non-interactive backend so plots save without a display
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
